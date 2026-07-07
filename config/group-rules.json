@@ -1,0 +1,28 @@
+{
+  "description": "Attribute-driven group rules for the okta-lifecycle-management lab. Access is assigned to groups only, and group membership is rule-driven from Universal Directory attributes.",
+  "rules": [
+    {
+      "name": "rule-engineering-dept",
+      "expression": "user.department == \"Engineering\"",
+      "assignGroups": ["grp-eng-all"],
+      "purpose": "All Engineering staff receive baseline engineering access (repos, CI, internal wikis via SCIM-connected apps)."
+    },
+    {
+      "name": "rule-sales-dept",
+      "expression": "user.department == \"Sales\"",
+      "assignGroups": ["grp-sales-all"],
+      "purpose": "All Sales staff receive CRM and sales tooling access."
+    },
+    {
+      "name": "rule-it-admins",
+      "expression": "user.department == \"IT\" AND String.stringContains(user.title, \"Admin\")",
+      "assignGroups": ["grp-it-admins"],
+      "purpose": "IT staff with Admin in their title receive elevated tooling access. In production, pair this group with an Okta sign-on policy requiring phishing-resistant MFA."
+    }
+  ],
+  "notes": [
+    "Expressions use Okta Expression Language (EL).",
+    "Rules re-evaluate automatically on any profile attribute change: this is what makes the mover flow hands-off.",
+    "Never assign apps to individual users. Groups are the only assignment unit so offboarding and access reviews stay deterministic."
+  ]
+}

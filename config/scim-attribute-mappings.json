@@ -1,0 +1,64 @@
+{
+  "description": "Reference mapping of Okta Universal Directory attributes to SCIM 2.0 attributes for To App provisioning. Configure these under the app's Provisioning > To App > Attribute Mappings in the Admin Console.",
+  "scimVersion": "2.0",
+  "mappings": [
+    {
+      "oktaAttribute": "user.login",
+      "scimAttribute": "userName",
+      "scimSchema": "urn:ietf:params:scim:schemas:core:2.0:User",
+      "applyOn": "Create and update",
+      "note": "Immutable identifier in most downstream apps. Map from login, not email, so email changes do not break the account link."
+    },
+    {
+      "oktaAttribute": "user.firstName",
+      "scimAttribute": "name.givenName",
+      "scimSchema": "urn:ietf:params:scim:schemas:core:2.0:User",
+      "applyOn": "Create and update"
+    },
+    {
+      "oktaAttribute": "user.lastName",
+      "scimAttribute": "name.familyName",
+      "scimSchema": "urn:ietf:params:scim:schemas:core:2.0:User",
+      "applyOn": "Create and update"
+    },
+    {
+      "oktaAttribute": "user.email",
+      "scimAttribute": "emails[type eq \"work\"].value",
+      "scimSchema": "urn:ietf:params:scim:schemas:core:2.0:User",
+      "applyOn": "Create and update"
+    },
+    {
+      "oktaAttribute": "user.title",
+      "scimAttribute": "title",
+      "scimSchema": "urn:ietf:params:scim:schemas:core:2.0:User",
+      "applyOn": "Create and update"
+    },
+    {
+      "oktaAttribute": "user.department",
+      "scimAttribute": "department",
+      "scimSchema": "urn:ietf:params:scim:schemas:extension:enterprise:2.0:User",
+      "applyOn": "Create and update",
+      "note": "Enterprise extension schema. Downstream apps often key role-based access off this value, so it must stay in sync."
+    },
+    {
+      "oktaAttribute": "user.manager",
+      "scimAttribute": "manager.value",
+      "scimSchema": "urn:ietf:params:scim:schemas:extension:enterprise:2.0:User",
+      "applyOn": "Create and update",
+      "note": "Used by downstream apps for approval routing. Map manager login or ID depending on what the app resolves."
+    },
+    {
+      "oktaAttribute": "(lifecycle)",
+      "scimAttribute": "active",
+      "scimSchema": "urn:ietf:params:scim:schemas:core:2.0:User",
+      "applyOn": "Deactivate",
+      "note": "Okta sets active=false via PATCH/PUT when the user is deactivated or unassigned. This is the leaver control: verify the downstream app actually honors it."
+    }
+  ],
+  "provisioningFeatures": {
+    "createUsers": true,
+    "updateUserAttributes": true,
+    "deactivateUsers": true,
+    "syncPassword": false
+  }
+}

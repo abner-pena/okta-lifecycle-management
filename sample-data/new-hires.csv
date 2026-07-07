@@ -1,0 +1,11 @@
+firstName,lastName,email,department,title,manager,startDate
+Maria,Santos,maria.santos@lablifecycle.dev,Engineering,Software Engineer,carlos.rivera@lablifecycle.dev,2026-07-13
+James,Okafor,james.okafor@lablifecycle.dev,Engineering,DevOps Engineer,carlos.rivera@lablifecycle.dev,2026-07-13
+Priya,Sharma,priya.sharma@lablifecycle.dev,Engineering,Security Engineer,carlos.rivera@lablifecycle.dev,2026-07-20
+Daniel,Kim,daniel.kim@lablifecycle.dev,Sales,Account Executive,laura.mendez@lablifecycle.dev,2026-07-13
+Sofia,Reyes,sofia.reyes@lablifecycle.dev,Sales,Sales Development Rep,laura.mendez@lablifecycle.dev,2026-07-13
+Ahmed,Hassan,ahmed.hassan@lablifecycle.dev,Sales,Account Executive,laura.mendez@lablifecycle.dev,2026-07-27
+Rachel,Cohen,rachel.cohen@lablifecycle.dev,IT,Systems Administrator,tom.walsh@lablifecycle.dev,2026-07-13
+Luis,Herrera,luis.herrera@lablifecycle.dev,IT,IAM Administrator,tom.walsh@lablifecycle.dev,2026-07-13
+Emma,Novak,emma.novak@lablifecycle.dev,HR,HR Generalist,dana.fields@lablifecycle.dev,2026-07-20
+Kevin,Zhang,kevin.zhang@lablifecycle.dev,Finance,Financial Analyst,dana.fields@lablifecycle.dev,2026-07-20
